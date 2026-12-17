@@ -167,7 +167,7 @@ void Recorder::start()
     if (name.empty())
         name = "level";
 
-    const auto outputPath = Mod::get()->getSaveDir() / "renders" /
+    const auto outputPath = std::filesystem::path(Mod::get()->getSaveDir().string()) / "renders" /
         (name + "_" + std::to_string(playLayer->m_level->m_levelID.value()) + "_" + std::to_string(std::time(nullptr)) + ".mp4");
     renderPath = outputPath.string();
 
@@ -772,7 +772,7 @@ void Record::drawWindow()
         {
             if (!std::filesystem::exists("ffmpeg.exe"))
             {
-                auto process = subprocess::Popen((Mod::get()->getResourcesDir() / "get_ffmpeg.exe").string());
+                auto process = subprocess::Popen((std::filesystem::path(Mod::get()->getResourcesDir().string()) / "get_ffmpeg.exe").string());
 
                 try
                 {
@@ -786,7 +786,7 @@ void Record::drawWindow()
 
             if (std::filesystem::exists("ffmpeg.exe"))
             {
-                renderPath = pfd::save_file("Save Render", (Mod::get()->getSaveDir() / "renders").string(), { "Video Files", "*.mp4" }).result();
+                renderPath = pfd::save_file("Save Render", (std::filesystem::path(Mod::get()->getSaveDir().string()) / "renders").string(), { "Video Files", "*.mp4" }).result();
 
                 if (std::filesystem::path(renderPath).extension().string().empty())
                     renderPath.append(".mp4");

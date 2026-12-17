@@ -25,9 +25,9 @@ void GUI::drawStyleEditor()
     if (ImGui::MenuItem("Save"))
     {
         GUI::loadedStyle = style;
-        saveStyle(Mod::get()->getSaveDir() / "styles" / (styleName + ".style"));
+        saveStyle(std::filesystem::path(Mod::get()->getSaveDir().string()) / "styles" / (styleName + ".style"));
         GUI::styleCombo.setSelectedFilePath(
-            Mod::get()->getSaveDir() / "styles" / (styleName + ".style")
+            std::filesystem::path(Mod::get()->getSaveDir().string()) / "styles" / (styleName + ".style")
         );
     }
 

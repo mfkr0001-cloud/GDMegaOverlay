@@ -625,11 +625,11 @@ void Macrobot::save(const std::string& file)
 		return;
 	}
 
-	std::ofstream f(Mod::get()->getSaveDir() / "macros" / (file + ".gdr"), std::ios::binary);
+	std::ofstream f(std::filesystem::path(Mod::get()->getSaveDir().string()) / "macros" / (file + ".gdr"), std::ios::binary);
 
 	if (!f)
 	{
-		Common::showWithPriority(FLAlertLayer::create("Error", "Could not save macro!\n" + (Mod::get()->getSaveDir() / "macros" / (file + ".gdr")).string() + "!", "Ok"));
+		Common::showWithPriority(FLAlertLayer::create("Error", "Could not save macro!\n" + (std::filesystem::path(Mod::get()->getSaveDir().string()) / "macros" / (file + ".gdr")).string() + "!", "Ok"));
 		f.close();
 		return;
 	}
@@ -651,7 +651,7 @@ void Macrobot::save(const std::string& file)
 
 std::optional<Macro> Macrobot::loadMacro(const std::string& file, bool inputs)
 {
-	std::ifstream f(Mod::get()->getSaveDir() / "macros" / (file + ".gdr"), std::ios::binary);
+	std::ifstream f(std::filesystem::path(Mod::get()->getSaveDir().string()) / "macros" / (file + ".gdr"), std::ios::binary);
 
 	if (!f)
 	{
@@ -678,7 +678,7 @@ bool Macrobot::load(const std::string& file)
 
 	if (!opt)
 	{
-		Common::showWithPriority(FLAlertLayer::create("Error", "Could not load macro!\n" + (Mod::get()->getSaveDir() / "macros" / (file + ".gdr")).string() + "!", "Ok"));
+		Common::showWithPriority(FLAlertLayer::create("Error", "Could not load macro!\n" + (std::filesystem::path(Mod::get()->getSaveDir().string()) / "macros" / (file + ".gdr")).string() + "!", "Ok"));
 		return false;
 	}
 
@@ -699,7 +699,7 @@ bool Macrobot::load(const std::string& file)
 
 void Macrobot::remove(const std::string& file)
 {
-	std::filesystem::remove(Mod::get()->getSaveDir() / "macros" / (file + ".gdr"));
+	std::filesystem::remove(std::filesystem::path(Mod::get()->getSaveDir().string()) / "macros" / (file + ".gdr"));
 }
 
 void Macrobot::drawMacroTable()
@@ -1018,7 +1018,7 @@ void Macrobot::getMacros()
 #endif
 	macroList.clear();
 
-	std::filesystem::path macroPath = Mod::get()->getSaveDir() / "macros";
+	std::filesystem::path macroPath = std::filesystem::path(Mod::get()->getSaveDir().string()) / "macros";
 
 	for (const auto& entry : std::filesystem::directory_iterator(macroPath))
 	{

@@ -169,22 +169,22 @@ void GUI::init()
 
     windowPositions = json::object();
 
-    std::filesystem::path defaultStylePath = Mod::get()->getSaveDir() / "styles" / "default.style";
+    std::filesystem::path defaultStylePath = std::filesystem::path(Mod::get()->getSaveDir().string()) / "styles" / "default.style";
     std::filesystem::copy(
-        Mod::get()->getResourcesDir() / "Style.style",
+        std::filesystem::path(Mod::get()->getResourcesDir().string()) / "Style.style",
         defaultStylePath,
         std::filesystem::copy_options::overwrite_existing
     );
 
-    std::filesystem::path defaultFontPath = Mod::get()->getSaveDir() / "fonts" / "Roboto-Regular.ttf";
+    std::filesystem::path defaultFontPath = std::filesystem::path(Mod::get()->getSaveDir().string()) / "fonts" / "Roboto-Regular.ttf";
     std::filesystem::copy(
-        Mod::get()->getResourcesDir() / "Roboto-Regular.ttf",
+        std::filesystem::path(Mod::get()->getResourcesDir().string()) / "Roboto-Regular.ttf",
         defaultFontPath,
         std::filesystem::copy_options::overwrite_existing
     );
 
-    styleCombo = DirectoryCombo("Style", Mod::get()->getSaveDir() / "styles", "menu/style_path");
-    fontCombo = DirectoryCombo("Font", Mod::get()->getSaveDir() / "fonts", "menu/font_path");
+    styleCombo = DirectoryCombo("Style", std::filesystem::path(Mod::get()->getSaveDir().string()) / "styles", "menu/style_path");
+    fontCombo = DirectoryCombo("Font", std::filesystem::path(Mod::get()->getSaveDir().string()) / "fonts", "menu/font_path");
 
     std::string fontPath = Settings::get<std::string>("menu/font_path", defaultFontPath.string());
 
@@ -201,7 +201,7 @@ void GUI::init()
 
     shortcuts.clear();
     shadowTexture = cocos2d::CCTextureCache::get()->addImage(
-        (Mod::get()->getResourcesDir() / "shadow.png").string().c_str(),
+        (std::filesystem::path(Mod::get()->getResourcesDir().string()) / "shadow.png").string().c_str(),
         true
     );
 
@@ -424,11 +424,11 @@ void GUI::save()
         }
     }
 
-    std::ofstream f(Mod::get()->getSaveDir() / "windows.json");
+    std::ofstream f(std::filesystem::path(Mod::get()->getSaveDir().string()) / "windows.json");
     f << windowPositions.dump(4);
     f.close();
 
-    f.open(Mod::get()->getSaveDir() / "shortcuts.json");
+    f.open(std::filesystem::path(Mod::get()->getSaveDir().string()) / "shortcuts.json");
 
     json shortcutArray = json::array();
 
@@ -448,12 +448,12 @@ void GUI::save()
 
 void GUI::load()
 {
-    std::ifstream f(Mod::get()->getSaveDir() / "windows.json");
+    std::ifstream f(std::filesystem::path(Mod::get()->getSaveDir().string()) / "windows.json");
 
     if (!f)
     {
         f.close();
-        f.open(Mod::get()->getResourcesDir() / "default_windows.json");
+        f.open(std::filesystem::path(Mod::get()->getResourcesDir().string()) / "default_windows.json");
     }
 
     if (f)
@@ -476,7 +476,7 @@ void GUI::load()
 
     f.close();
 
-    f.open(Mod::get()->getSaveDir() / "shortcuts.json");
+    f.open(std::filesystem::path(Mod::get()->getSaveDir().string()) / "shortcuts.json");
 
     if (f)
     {
@@ -509,7 +509,7 @@ void GUI::load()
 
 void GUI::resetDefault()
 {
-    std::ifstream f(Mod::get()->getResourcesDir() / "default_windows.json");
+    std::ifstream f(std::filesystem::path(Mod::get()->getResourcesDir().string()) / "default_windows.json");
 
     if (f)
     {

@@ -33,16 +33,16 @@ using namespace geode::prelude;
 
 void init()
 {
-	if (!std::filesystem::exists(Mod::get()->getSaveDir() / "macros"))
-		std::filesystem::create_directory(Mod::get()->getSaveDir() / "macros");
-	if (!std::filesystem::exists(Mod::get()->getSaveDir() / "renders"))
-		std::filesystem::create_directory(Mod::get()->getSaveDir() / "renders");
-	if (!std::filesystem::exists(Mod::get()->getSaveDir() / "clickpacks"))
-		std::filesystem::create_directory(Mod::get()->getSaveDir() / "clickpacks");
-	if (!std::filesystem::exists(Mod::get()->getSaveDir() / "styles"))
-		std::filesystem::create_directory(Mod::get()->getSaveDir() / "styles");
-	if (!std::filesystem::exists(Mod::get()->getSaveDir() / "fonts"))
-		std::filesystem::create_directory(Mod::get()->getSaveDir() / "fonts");
+	if (!std::filesystem::exists(std::filesystem::path(Mod::get()->getSaveDir().string()) / "macros"))
+		std::filesystem::create_directory(std::filesystem::path(Mod::get()->getSaveDir().string()) / "macros");
+	if (!std::filesystem::exists(std::filesystem::path(Mod::get()->getSaveDir().string()) / "renders"))
+		std::filesystem::create_directory(std::filesystem::path(Mod::get()->getSaveDir().string()) / "renders");
+	if (!std::filesystem::exists(std::filesystem::path(Mod::get()->getSaveDir().string()) / "clickpacks"))
+		std::filesystem::create_directory(std::filesystem::path(Mod::get()->getSaveDir().string()) / "clickpacks");
+	if (!std::filesystem::exists(std::filesystem::path(Mod::get()->getSaveDir().string()) / "styles"))
+		std::filesystem::create_directory(std::filesystem::path(Mod::get()->getSaveDir().string()) / "styles");
+	if (!std::filesystem::exists(std::filesystem::path(Mod::get()->getSaveDir().string()) / "fonts"))
+		std::filesystem::create_directory(std::filesystem::path(Mod::get()->getSaveDir().string()) / "fonts");
 
 	JsonPatches::init();
 	DiscordRPCManager::init();

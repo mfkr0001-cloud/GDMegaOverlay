@@ -131,7 +131,7 @@ namespace {
             setAnchorPoint(CCPoint(0.f, 0.f));
             setPosition(CCPoint(0.f, 0.f));
 
-            const auto resourcePath = (Mod::get()->getResourcesDir() / "overlay_icon.png").string();
+            const auto resourcePath = (std::filesystem::path(Mod::get()->getResourcesDir().string()) / "overlay_icon.png").string();
             auto* texture = CCTextureCache::get()->addImage(resourcePath.c_str(), true);
             if (!texture) {
                 log::error("GDMegaOverlay: cannot load res/overlay_icon.png");
