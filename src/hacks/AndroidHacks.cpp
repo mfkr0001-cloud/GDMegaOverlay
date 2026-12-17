@@ -40,7 +40,7 @@ namespace
 
 class $modify(AndroidTextInputNode, CCTextInputNode)
 {
-    void updateLabel(gd::string str)
+    void updateLabel(std::string str)
     {
         if (hackOn("Text Length"))
             this->setMaxLabelLength(9999);
