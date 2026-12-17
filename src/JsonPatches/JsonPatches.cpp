@@ -23,7 +23,7 @@ void JsonPatches::init()
 		// like Style.style or default_windows.json. So bypass.json ends up as
 		// <resources>/bypass.json, not <resources>/hacks/bypass.json. Try the flat
 		// location first and keep the nested path as a fallback.
-		const auto resourcesDir = Mod::get()->getResourcesDir();
+		const std::filesystem::path resourcesDir(Mod::get()->getResourcesDir().string());
 		const auto flatPath = resourcesDir / std::filesystem::path(relativePath).filename();
 		const auto nestedPath = resourcesDir / relativePath;
 

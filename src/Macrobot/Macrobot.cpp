@@ -329,7 +329,7 @@ class $modify(GJBaseGameLayer)
 		// the physics update for that frame runs.
 		if (playerMode == PLAYBACK && PlayLayer::get()) {
 			while (actionIndex < macro.inputs.size() && currentFrame >= macro.inputs[actionIndex].frame) {
-				handleAction(macro.inputs[actionIndex]);
+				Macrobot::handleAction(macro.inputs[actionIndex]);
 				++actionIndex;
 			}
 		}
@@ -768,7 +768,7 @@ void Macrobot::drawMacroTable()
 
 			if (level && load(pair.first))
 			{
-				auto layer = PlayLayer::create(level, false, false);
+				auto layer = PlayLayer::create(level, false);
 				auto scene = CCScene::create();
 				scene->addChild(layer);
 
