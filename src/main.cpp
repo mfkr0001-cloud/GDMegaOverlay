@@ -61,7 +61,7 @@ void init()
 }
 
 namespace {
-    constexpr int kDefaultLayoutRevision = 4;
+    constexpr int kDefaultLayoutRevision = 5;
     bool pendingDefaultLayoutSave = false;
 }
 
