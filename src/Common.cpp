@@ -245,10 +245,11 @@ class $modify(PlayLayer)
 		if (!doLoop)
 			return;
 #if defined(__ANDROID__)
-		// Section-vector offsets below are from the original desktop binary.
+		// Section-vector offsets and GameObject section traversal are desktop-only.
+		// Keep the entire block excluded: Android bindings do not define gd::vector
+		// and this desktop-only GameObject access is not valid on ARM32/ARM64.
 		return;
-#endif
-
+#else
 		int cameraSection = MBO(int, this, 10676);
 		int cameraSectionLast = MBO(int, this, 10680);
 
@@ -294,6 +295,7 @@ class $modify(PlayLayer)
 				}
 			}
 		}
+#endif
 	}
 
 	void resetLevel()
