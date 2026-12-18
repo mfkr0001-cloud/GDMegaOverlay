@@ -27,7 +27,7 @@ using namespace geode::prelude;
 void Common::calculateFramerate()
 {
 	bool vsync = GameManager::get()->getGameVariable("0030");
-	#ifndef GEODE_IS_ANDROID
+#if defined(_WIN32)
 CCApplication::sharedApplication()->toggleVerticalSync(vsync);
 #endif
 
@@ -336,7 +336,6 @@ void Common::uncompleteLevel()
 	level->m_newNormalPercent2 = 0;
 	level->m_orbCompletion = 0;
 	MBO(int, level, 0x54) = 0;
-	level->m_k111 = 0;
 	level->m_bestPoints = 0;
 	level->m_bestTime = 0;
 
