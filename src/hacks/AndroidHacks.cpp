@@ -10,6 +10,7 @@
 #if defined(__ANDROID__)
 
 #include "../Settings.hpp"
+#include "../Macrobot/Macrobot.h"
 
 #include <array>
 #include <cstring>
@@ -114,6 +115,8 @@ class $modify(AndroidCheckpointLimitPlayLayer, PlayLayer)
 {
     void storeCheckpoint(CheckpointObject* checkpoint)
     {
+        Macrobot::rememberAndroidCheckpoint(checkpoint);
+
         if (!hackOn("Checkpoint Limit Bypass") || !checkpoint || !m_checkpointArray ||
             !checkpoint->m_physicalCheckpointObject)
             return PlayLayer::storeCheckpoint(checkpoint);

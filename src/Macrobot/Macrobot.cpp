@@ -383,19 +383,11 @@ class $modify(GJBaseGameLayer)
 };
 
 #if defined(__ANDROID__)
-class $modify(CheckpointObject)
+void Macrobot::rememberAndroidCheckpoint(void* checkpoint)
 {
-	bool init()
-	{
-		const bool res = CheckpointObject::init();
-
-		// Remember the macro frame at which each checkpoint was created.
-		if (playerMode != DISABLED && PlayLayer::get() && currentFrame > 0)
-			androidCheckpointFrames[this] = currentFrame;
-
-		return res;
-	}
-};
+    if (checkpoint && playerMode != DISABLED && PlayLayer::get() && currentFrame > 0)
+        androidCheckpointFrames[checkpoint] = currentFrame;
+}
 #endif // __ANDROID__
 
 #if !defined(__ANDROID__)

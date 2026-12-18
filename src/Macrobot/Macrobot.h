@@ -159,6 +159,9 @@ namespace Macrobot
 
 	void GJBaseGameLayerProcessCommands(GJBaseGameLayer* self);
 	void handleAction(Action& action);
+#if defined(__ANDROID__)
+	void rememberAndroidCheckpoint(void* checkpoint);
+#endif
 
 	Action* recordAction(PlayerButton key, uint32_t frame, bool press, bool player1);
 
