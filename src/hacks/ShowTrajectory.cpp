@@ -204,11 +204,11 @@ class $modify(PlayLayer)
 {
 
 #if !defined(__ANDROID__)
-bool init(GJGameLevel* level, bool unk1, bool unk2)
+bool init(GJGameLevel* level, bool dontCreateObjects)
 {
     player1 = nullptr;
     player2 = nullptr;
-	bool res = PlayLayer::init(level, unk1, unk2);
+	bool res = PlayLayer::init(level, dontCreateObjects);
 	createPlayers();
     this->m_debugDrawNode->getParent()->addChild(getDrawNode());
     getDrawNode()->setZOrder(this->m_debugDrawNode->getZOrder());

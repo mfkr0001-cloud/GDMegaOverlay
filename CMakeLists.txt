@@ -35,6 +35,10 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
   IMGUI_DEFINE_MATH_OPERATORS
 )
 
+if(IOS OR CMAKE_SYSTEM_NAME STREQUAL "iOS")
+  target_compile_definitions(${PROJECT_NAME} PRIVATE GDMO_DISABLE_DISCORD_RPC)
+endif()
+
 if (NOT DEFINED ENV{GEODE_SDK})
   message(FATAL_ERROR "Unable to find Geode SDK! Please define GEODE_SDK environment variable to point to Geode")
 else()
@@ -64,7 +68,7 @@ message("Getting modules\n")
 
 include(cmake/nhjson.cmake)
 
-if(NOT ANDROID)
+if(NOT ANDROID AND NOT IOS AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
   include(cmake/discord-rpc.cmake)
 endif()
 
@@ -85,7 +89,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
   ${subprocess_SOURCE_DIR}/include
 )
 
-if(NOT ANDROID)
+if(NOT ANDROID AND NOT IOS AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
   target_include_directories(${PROJECT_NAME} PRIVATE
     ${discord-rpc_SOURCE_DIR}/include
   )

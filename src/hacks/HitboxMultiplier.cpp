@@ -16,9 +16,9 @@ void scaleHazard(GameObject*) {}
 class $modify(PlayLayer)
 {
 	#if !defined(__ANDROID__)
-bool init(GJGameLevel* level, bool unk1, bool unk2)
+bool init(GJGameLevel* level, bool dontCreateObjects)
 	{
-		bool res = PlayLayer::init(level, unk1, unk2);
+		bool res = PlayLayer::init(level, dontCreateObjects);
 		HitboxMultiplier::memberRectForObject.clear();
 		return res;
 	}

@@ -1,4 +1,4 @@
-#if defined(__ANDROID__)
+#if defined(__ANDROID__) || defined(GDMO_DISABLE_DISCORD_RPC)
 #include "DiscordRPCManager.h"
 namespace DiscordRPCManager {
 void init() { hasInit = false; }
@@ -28,9 +28,9 @@ using namespace DiscordRPCManager;
 
 class $modify(PlayLayer)
 {
-	bool init(GJGameLevel* level, bool unk1, bool unk2)
+	bool init(GJGameLevel* level, bool dontCreateObjects)
 	{
-		bool res = PlayLayer::init(level, unk1, unk2);
+		bool res = PlayLayer::init(level, dontCreateObjects);
 		updateRPC(DiscordRPCManager::State::PLAYING_LEVEL, level);
 
 		return res;
@@ -139,9 +139,9 @@ void DiscordRPCManager::updateRPC(State state, GJGameLevel* level)
 		).count();
 
 		if (level->m_creatorName.empty()) // usually only happens on main levels
-			presence.details = std::format("{}", level->m_levelName.c_str()).c_str();
+			presence.details = fmt::format("{}", level->m_levelName.c_str()).c_str();
 		else
-			presence.details = std::format("{} by {}", level->m_levelName.c_str(), level->m_creatorName.c_str()).c_str();
+			presence.details = fmt::format("{} by {}", level->m_levelName.c_str(), level->m_creatorName.c_str()).c_str();
 
 		presence.smallImageKey = getLevelDifficultyAssetName(level);
 

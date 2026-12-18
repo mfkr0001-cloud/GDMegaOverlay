@@ -110,7 +110,7 @@ void setupStartPos(StartPosObject* startPos)
 class $modify(PlayLayer)
 {
     #if !defined(__ANDROID__)
-bool init(GJGameLevel* level, bool unk1, bool unk2)
+bool init(GJGameLevel* level, bool dontCreateObjects)
     {
         dualPortals.clear();
         gamemodePortals.clear();
@@ -119,7 +119,7 @@ bool init(GJGameLevel* level, bool unk1, bool unk2)
         mirrorPortals.clear();
         startPositions.clear();
 
-        return PlayLayer::init(level, unk1, unk2);
+        return PlayLayer::init(level, dontCreateObjects);
     }
 #endif
 

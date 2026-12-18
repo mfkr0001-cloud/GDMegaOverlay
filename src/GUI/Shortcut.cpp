@@ -83,7 +83,7 @@ void GUI::Shortcut::drawWindow()
 				GUI::sameLine();
 				ImGui::Text("%s", s.name.c_str());
 				GUI::sameLine(ImGui::GetWindowSize().x - 30);
-				if (GUI::button(std::format("x##{}", std::to_string(uid))))
+				if (GUI::button(fmt::format("x##{}", uid)))
 				{
 					GUI::shortcuts.erase(GUI::shortcuts.begin() + uid);
 					GUI::save();

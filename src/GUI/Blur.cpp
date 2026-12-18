@@ -16,12 +16,12 @@ struct Vertex {
 
 GLuint VAO, VBO;
 
-#if !defined(__ANDROID__)
+#if defined(_WIN32)
 class $modify(CCEGLView) {
 
-	void toggleFullScreen(bool value, bool borderless) {
+	void toggleFullScreen(bool value, bool borderless, bool fix) {
 		gdRenderTexture = nullptr;
-		CCEGLView::toggleFullScreen(value, borderless);
+		CCEGLView::toggleFullScreen(value, borderless, fix);
 	}
 
 	void resizeWindow(int width, int height)

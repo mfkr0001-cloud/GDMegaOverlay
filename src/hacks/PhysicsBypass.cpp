@@ -7,13 +7,13 @@
 class $modify(PlayLayer)
 {
 	#if !defined(__ANDROID__)
-bool init(GJGameLevel* p0, bool p1, bool p2)
+bool init(GJGameLevel* p0, bool dontCreateObjects)
 	{
 		// A level pointer should normally be valid here, but never dereference it
 		// without checking. Keep the original timestamp for later tickrate work.
 		PhysicsBypass::timestamp = p0 ? p0->m_timestamp : 0;
 
-		return PlayLayer::init(p0, p1, p2);
+		return PlayLayer::init(p0, dontCreateObjects);
 	}
 #endif
 

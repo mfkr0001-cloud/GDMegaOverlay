@@ -50,11 +50,11 @@ Labels::Label Labels::setupLabel(
 class $modify(PlayLayer)
 {
     #if !defined(__ANDROID__)
-bool init(GJGameLevel* p0, bool p1, bool p2)
+bool init(GJGameLevel* p0, bool dontCreateObjects)
     {
         levelCompleted = false;
         labels.clear();
-        bool res = PlayLayer::init(p0, p1, p2);
+        bool res = PlayLayer::init(p0, dontCreateObjects);
 
         // Do not create HUD labels when the base PlayLayer failed to initialize.
         if (!res)

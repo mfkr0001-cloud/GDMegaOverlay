@@ -1,6 +1,6 @@
 #pragma once
 #include <Geode/binding/GJGameLevel.hpp>
-#if !defined(__ANDROID__)
+#if !defined(__ANDROID__) && !defined(GDMO_DISABLE_DISCORD_RPC)
 #include <discord_register.h>
 #include <discord_rpc.h>
 #endif
@@ -26,7 +26,7 @@ namespace DiscordRPCManager
 	void updateRPC(State, GJGameLevel* = nullptr);
 	const char* getLevelDifficultyAssetName(GJGameLevel*);
 
-#if !defined(__ANDROID__)
+#if !defined(__ANDROID__) && !defined(GDMO_DISABLE_DISCORD_RPC)
 	void handleDiscordReady(const DiscordUser*);
 	void handleDiscordError(int, const char*);
 	void handleDiscordDisconnected(int, const char*);

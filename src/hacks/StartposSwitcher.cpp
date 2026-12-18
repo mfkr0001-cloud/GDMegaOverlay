@@ -105,12 +105,12 @@ class $modify(CCKeyboardDispatcher) {
 
 class $modify(PlayLayer) {
     #if !defined(__ANDROID__)
-bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
+bool init(GJGameLevel* level, bool dontCreateObjects) {
         removeSwitcherUI();
         startposObjects.clear();
         index = -1;
 
-        return PlayLayer::init(level, useReplay, dontCreateObjects);
+        return PlayLayer::init(level, dontCreateObjects);
     }
 #endif
 
@@ -192,8 +192,7 @@ void StartposSwitcher::loadStartPos() {
         layer->togglePracticeMode(false);
 
     layer->m_isTestMode = (startPos != nullptr);
-    layer->m_currentCheckpoint = nullptr;
-    layer->setStartPosObject(startPos);
+    layer->switchToStartPosObject(startPos);
     layer->resetLevel();
     layer->startMusic();
 
