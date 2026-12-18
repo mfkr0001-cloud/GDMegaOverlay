@@ -36,7 +36,7 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 )
 
 if(IOS OR CMAKE_SYSTEM_NAME STREQUAL "iOS")
-  target_compile_definitions(${PROJECT_NAME} PRIVATE GDMO_DISABLE_DISCORD_RPC)
+  target_compile_definitions(${PROJECT_NAME} PRIVATE GDMO_DISABLE_DISCORD_RPC GDMO_IOS)
 endif()
 
 if (NOT DEFINED ENV{GEODE_SDK})

@@ -9,9 +9,9 @@
 
 #include <memory>
 
-#if !defined(__ANDROID__)
+#if defined(_WIN32)
 #include <subprocess.hpp>
-#else
+#elif defined(__ANDROID__)
 #include "AndroidEncoder.h"
 #endif
 

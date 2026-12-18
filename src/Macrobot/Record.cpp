@@ -13,6 +13,20 @@
 #include <algorithm>
 #include <cctype>
 #include <ctime>
+#include <stdexcept>
+
+#if defined(_WIN32)
+#include <subprocess.hpp>
+#elif !defined(__ANDROID__)
+#include <cerrno>
+#include <spawn.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#include <cstring>
+#include <vector>
+
+extern char** environ;
+#endif
 
 #include <Geode/cocos/platform/CCGL.h>
 #include <Geode/binding/GJGameLevel.hpp>
@@ -23,6 +37,169 @@
 
 using namespace geode::prelude;
 using namespace Record;
+
+#if defined(_WIN32)
+using MediaProcess = subprocess::Popen;
+
+static MediaProcess launchMediaProcess(const std::string& command)
+{
+    return MediaProcess(command);
+}
+#elif !defined(__ANDROID__)
+class MediaProcess
+{
+public:
+    class Input
+    {
+    public:
+        explicit Input(int fd) : m_fd(fd) {}
+
+        void write(const void* data, size_t size)
+        {
+            const auto* bytes = static_cast<const char*>(data);
+            while (size > 0)
+            {
+                const ssize_t written = ::write(m_fd, bytes, size);
+                if (written < 0 && errno == EINTR)
+                    continue;
+                if (written <= 0)
+                    throw std::runtime_error("Failed to write to FFmpeg stdin");
+                bytes += written;
+                size -= static_cast<size_t>(written);
+            }
+        }
+
+    private:
+        int m_fd;
+        friend class MediaProcess;
+    };
+
+    explicit MediaProcess(pid_t pid, int inputFd) : m_pid(pid), m_stdin(inputFd) {}
+
+    ~MediaProcess()
+    {
+        try
+        {
+            close();
+        }
+        catch (...)
+        {
+        }
+    }
+
+    Input m_stdin;
+
+    int close()
+    {
+        if (m_stdin.m_fd >= 0)
+        {
+            ::close(m_stdin.m_fd);
+            m_stdin.m_fd = -1;
+        }
+
+        if (m_pid < 0)
+            return 0;
+
+        int status = 0;
+        pid_t result;
+        do
+        {
+            result = waitpid(m_pid, &status, 0);
+        } while (result < 0 && errno == EINTR);
+        m_pid = -1;
+
+        if (result < 0)
+            throw std::runtime_error("Failed waiting for FFmpeg process");
+        return WIFEXITED(status) ? WEXITSTATUS(status) : 1;
+    }
+
+private:
+    pid_t m_pid;
+};
+
+static std::vector<std::string> splitCommand(const std::string& command)
+{
+    std::vector<std::string> args;
+    std::string arg;
+    char quote = 0;
+    bool escaped = false;
+    bool started = false;
+
+    for (char c : command)
+    {
+        if (escaped)
+        {
+            arg += c;
+            escaped = false;
+            started = true;
+        }
+        else if (c == '\\' && quote != '\'')
+            escaped = true;
+        else if (quote && c == quote)
+            quote = 0;
+        else if (!quote && (c == '\'' || c == '"'))
+        {
+            quote = c;
+            started = true;
+        }
+        else if (!quote && std::isspace(static_cast<unsigned char>(c)))
+        {
+            if (started)
+            {
+                args.push_back(std::move(arg));
+                arg.clear();
+                started = false;
+            }
+        }
+        else
+        {
+            arg += c;
+            started = true;
+        }
+    }
+
+    if (escaped || quote)
+        throw std::runtime_error("Unterminated escape or quote in FFmpeg command");
+    if (started)
+        args.push_back(std::move(arg));
+    if (args.empty())
+        throw std::runtime_error("Empty FFmpeg command");
+    return args;
+}
+
+static MediaProcess launchMediaProcess(const std::string& command)
+{
+    auto args = splitCommand(command);
+    std::vector<char*> argv;
+    argv.reserve(args.size() + 1);
+    for (auto& arg : args)
+        argv.push_back(arg.data());
+    argv.push_back(nullptr);
+
+    int pipefd[2];
+    if (pipe(pipefd) != 0)
+        throw std::runtime_error("Failed creating FFmpeg stdin pipe");
+
+    posix_spawn_file_actions_t actions;
+    posix_spawn_file_actions_init(&actions);
+    posix_spawn_file_actions_adddup2(&actions, pipefd[0], STDIN_FILENO);
+    posix_spawn_file_actions_addclose(&actions, pipefd[0]);
+    posix_spawn_file_actions_addclose(&actions, pipefd[1]);
+
+    pid_t pid = -1;
+    const int spawnError = posix_spawnp(&pid, argv[0], &actions, nullptr, argv.data(), environ);
+    posix_spawn_file_actions_destroy(&actions);
+    ::close(pipefd[0]);
+
+    if (spawnError != 0)
+    {
+        ::close(pipefd[1]);
+        throw std::runtime_error(std::string("Failed to launch FFmpeg: ") + std::strerror(spawnError));
+    }
+
+    return MediaProcess(pid, pipefd[1]);
+}
+#endif
 
 bool levelDone = false;
 uintptr_t addr = 0;
@@ -90,7 +267,7 @@ class $modify(GJBaseGameLayer)
         if (recorder.m_recording)
             recorder.handle_recording(this, dt);
 
-#if !defined(__ANDROID__)
+#if !defined(__ANDROID__) && !defined(GDMO_IOS)
         if (recorder.m_recording_audio)
             recorder.handle_recording_audio(this, dt);
 #endif
@@ -105,7 +282,7 @@ Recorder::Recorder()
 
 void Recorder::start_audio()
 {
-#if defined(__ANDROID__)
+#if defined(__ANDROID__) || defined(GDMO_IOS)
     return;
 #else
     std::string level_id = PlayLayer::get()->m_level->m_levelName.c_str() + ("_" + std::to_string(PlayLayer::get()->m_level->m_levelID.value()));
@@ -211,6 +388,9 @@ void Recorder::start()
     playLayer->stopAllActions();
     playLayer->startGame();
     playLayer->resetLevelFromStart();
+#elif defined(GDMO_IOS)
+    Common::showWithPriority(FLAlertLayer::create("Unavailable", "Video rendering is unavailable on iOS.", "Ok"));
+    return;
 #else
     levelDone = false;
 
@@ -312,7 +492,7 @@ void Recorder::start()
 
             stream << "\" -an " << renderedVideo;
 
-            auto process = subprocess::Popen(stream.str());
+            auto process = launchMediaProcess(stream.str());
 
             while (m_recording || m_frame_has_data)
             {
@@ -548,7 +728,7 @@ void Recorder::capture_frame(int copies)
 
 void Recorder::stop_audio()
 {
-#if defined(__ANDROID__)
+#if defined(__ANDROID__) || defined(GDMO_IOS)
     return;
 #else
     Common::showWithPriority(FLAlertLayer::create("Info", "Macro and sound rendered successfully!", "Ok"));
@@ -563,7 +743,7 @@ void Recorder::stop_audio()
     ss << m_ffmpeg_path << " -y -i " << video_path << " -i fmodoutput.wav -c:v copy -map 0:v -map 1:a "
        << temp_path;
 
-    auto process = subprocess::Popen(ss.str());
+    auto process = launchMediaProcess(ss.str());
 
     try
     {
@@ -773,7 +953,8 @@ void Record::drawWindow()
         {
             if (!std::filesystem::exists("ffmpeg.exe"))
             {
-                auto process = subprocess::Popen((std::filesystem::path(Mod::get()->getResourcesDir().string()) / "get_ffmpeg.exe").string());
+#if !defined(GDMO_IOS)
+                auto process = launchMediaProcess((std::filesystem::path(Mod::get()->getResourcesDir().string()) / "get_ffmpeg.exe").string());
 
                 try
                 {
@@ -783,6 +964,7 @@ void Record::drawWindow()
                 {
                     std::cout << e.what() << '\n';
                 }
+#endif
             }
 
             if (std::filesystem::exists("ffmpeg.exe"))

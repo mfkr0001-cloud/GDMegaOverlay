@@ -1,5 +1,5 @@
 #include "ShowTrajectory.h"
-#if defined(__ANDROID__)
+#if defined(__ANDROID__) || defined(GDMO_IOS)
 namespace ShowTrajectory {
 cocos2d::CCDrawNode* getDrawNode() { return nullptr; }
 void createPlayers() {}
@@ -16,6 +16,8 @@ void drawForPlayer(PlayerObject*) {}
 #include "Settings.hpp"
 #include "ShowHitboxes.h"
 #include "Macrobot/Macrobot.h"
+
+#include <vector>
 
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/PlayerObject.hpp>
@@ -73,7 +75,7 @@ class $modify(HardStreak)
 
 class $modify(EffectGameObject)
 {
-    void triggerObject(GJBaseGameLayer *p0, int p1, const gd::vector<int> *p2)
+    void triggerObject(GJBaseGameLayer *p0, int p1, const std::vector<int> *p2)
     {
         //log::debug("is simulation {}", isSimulation);
         if(isSimulation)
@@ -142,11 +144,11 @@ class $modify(GJBaseGameLayer)
         GJBaseGameLayer::handleButton(p0, p1, p2);
     }
 
-    void collisionCheckObjects(PlayerObject* p0, gd::vector<GameObject*>* vec, int p2, float p3)
+    void collisionCheckObjects(PlayerObject* p0, std::vector<GameObject*>* vec, int p2, float p3)
     {
         if (isSimulation) 
         {
-            gd::vector<GameObject*> extra = *vec;
+            std::vector<GameObject*> extra = *vec;
             
             auto new_end = std::remove_if(vec->begin(), vec->end(), [&](GameObject* p1) {
                 bool result = p1->m_objectType != GameObjectType::Solid &&
@@ -227,14 +229,6 @@ void destroyPlayer(PlayerObject *p0, GameObject *p1)
     PlayLayer::destroyPlayer(p0, p1);
 }
 
-void incrementJumps()
-{
-    if(isSimulation)
-        return;
-    
-    PlayLayer::incrementJumps();
-}
-
 void playEndAnimationToPos(cocos2d::CCPoint p0)
 {
     if(isSimulation)
@@ -280,10 +274,10 @@ void ShowTrajectory::drawForPlayer(PlayerObject* player)
 
 void ShowTrajectory::resetCollisionLog(PlayerObject* self)
 {
-    self->m_unk4e8->removeAllObjects();
-    self->m_unk4ec->removeAllObjects();
-    self->m_unk4f0->removeAllObjects();
-    self->m_unk4f4->removeAllObjects();
+    MBO(cocos2d::CCArray*, self, 0x4e8)->removeAllObjects();
+    MBO(cocos2d::CCArray*, self, 0x4ec)->removeAllObjects();
+    MBO(cocos2d::CCArray*, self, 0x4f0)->removeAllObjects();
+    MBO(cocos2d::CCArray*, self, 0x4f4)->removeAllObjects();
 }
 
 void ShowTrajectory::iterateForPlayer(PlayerObject* player, bool pressing, bool isPlayer2)

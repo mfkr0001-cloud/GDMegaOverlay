@@ -25,9 +25,9 @@ class $modify(HardStreak)
 				};
 
 				this->setColor({
-					(byte)(trailColor[0] * 255),
-					(byte)(trailColor[1] * 255),
-					(byte)(trailColor[2] * 255)}
+					static_cast<unsigned char>(trailColor[0] * 255),
+					static_cast<unsigned char>(trailColor[1] * 255),
+					static_cast<unsigned char>(trailColor[2] * 255)}
 				);
 			}
 		}
@@ -38,7 +38,10 @@ class $modify(HardStreak)
 
 class $modify(PlayLayer)
 {
-	geode::Patch* AnticheatPatch;
+	struct Fields
+	{
+		geode::Patch* AnticheatPatch = nullptr;
+	};
 
 	void resetLevel()
 	{

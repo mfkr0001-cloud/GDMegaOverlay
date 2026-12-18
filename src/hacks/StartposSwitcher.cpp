@@ -108,7 +108,7 @@ class $modify(PlayLayer) {
 bool init(GJGameLevel* level, bool dontCreateObjects) {
         removeSwitcherUI();
         startposObjects.clear();
-        index = -1;
+        selectedIndex = -1;
 
         return PlayLayer::init(level, dontCreateObjects);
     }
@@ -132,11 +132,11 @@ bool init(GJGameLevel* level, bool dontCreateObjects) {
             }
         );
 
-        index = -1;
+        selectedIndex = -1;
         if (m_startPosObject) {
             for (int i = 0; i < static_cast<int>(startposObjects.size()); ++i) {
                 if (startposObjects[i] == m_startPosObject) {
-                    index = i;
+                    selectedIndex = i;
                     break;
                 }
             }
@@ -151,7 +151,7 @@ bool init(GJGameLevel* level, bool dontCreateObjects) {
     void onQuit() {
         removeSwitcherUI();
         startposObjects.clear();
-        index = -1;
+        selectedIndex = -1;
         PlayLayer::onQuit();
     }
 };
@@ -165,14 +165,14 @@ void StartposSwitcher::change(bool right) {
         return;
 
     if (right)
-        ++index;
+        ++selectedIndex;
     else
-        --index;
+        --selectedIndex;
 
-    if (index < -1)
-        index = static_cast<int>(startposObjects.size()) - 1;
-    else if (index >= static_cast<int>(startposObjects.size()))
-        index = -1;
+    if (selectedIndex < -1)
+        selectedIndex = static_cast<int>(startposObjects.size()) - 1;
+    else if (selectedIndex >= static_cast<int>(startposObjects.size()))
+        selectedIndex = -1;
 
     loadStartPos();
     showLabel();
@@ -183,8 +183,8 @@ void StartposSwitcher::loadStartPos() {
     if (!layer)
         return;
 
-    StartPosObject* startPos = index == -1 ? nullptr : startposObjects[index];
-    if (!startPos && index != -1)
+    StartPosObject* startPos = selectedIndex == -1 ? nullptr : startposObjects[selectedIndex];
+    if (!startPos && selectedIndex != -1)
         return;
 
     const bool wasPracticeMode = layer->m_isPracticeMode;
@@ -206,7 +206,7 @@ void StartposSwitcher::showLabel() {
 
     const std::string text = fmt::format(
         "{}/{}",
-        index + 1,
+        selectedIndex + 1,
         startposObjects.size()
     );
     switcherLabel->setString(text.c_str());
