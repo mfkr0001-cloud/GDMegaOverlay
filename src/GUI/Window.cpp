@@ -7,6 +7,7 @@
 #include <imgui_internal.h>
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 #include <Geode/Geode.hpp>
 
@@ -119,6 +120,17 @@ Window::Window(
 
 void Window::addFlag(ImGuiWindowFlags flag) {
     flags |= flag;
+}
+
+void Window::appendContent(const Window& other) {
+    auto first = std::move(windowFunction);
+    auto second = other.windowFunction;
+
+    windowFunction = [first = std::move(first), second = std::move(second)] {
+        first();
+        ImGui::Spacing();
+        second();
+    };
 }
 
 // Прокрутка содержимого окна пальцем (вертикально).

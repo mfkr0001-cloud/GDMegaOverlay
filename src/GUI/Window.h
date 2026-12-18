@@ -45,6 +45,7 @@ namespace GUI
         );
 
         void addFlag(ImGuiWindowFlags flag);
+        void appendContent(const Window& other);
 
         void draw();
 

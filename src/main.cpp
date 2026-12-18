@@ -61,7 +61,7 @@ void init()
 }
 
 namespace {
-    constexpr int kDefaultLayoutRevision = 5;
+    constexpr int kDefaultLayoutRevision = 6;
     bool pendingDefaultLayoutSave = false;
 }
 
@@ -178,19 +178,17 @@ void initGUI()
 	});
 	generalWindow.position = {50, 50};
 	generalWindow.size.y = 250;
-	GUI::addWindow(generalWindow);
-
 	GUI::Window bypassWindow("Bypass", [] { JsonPatches::drawFromPatches(JsonPatches::bypass); });
-	bypassWindow.position = {1050, 50};
+	bypassWindow.position = {480, 12};
 	bypassWindow.size.y = 180;
 	GUI::addWindow(bypassWindow);
 
 	GUI::Window creatorWindow("Creator", [] { JsonPatches::drawFromPatches(JsonPatches::creator); });
-	creatorWindow.position = {1300, 50};
+	creatorWindow.position = {1190, 12};
 	creatorWindow.size.y = 200;
 	GUI::addWindow(creatorWindow);
 
-	GUI::Window globalWindow("Global", [] {
+	GUI::Window globalSettingsWindow("Global Settings", [] {
 		if (GUI::checkbox("Discord RPC", "general/discordrpc/enabled"))
 			DiscordRPCManager::updateState();
 
@@ -205,9 +203,11 @@ void initGUI()
 
 		JsonPatches::drawFromPatches(JsonPatches::global);
 	});
-	globalWindow.position = {300, 50};
-	globalWindow.size.y = 230;
-	GUI::addWindow(globalWindow);
+	generalWindow.name = "Global";
+	generalWindow.position = {12, 12};
+	generalWindow.size = {220, 1000};
+	generalWindow.appendContent(globalSettingsWindow);
+	GUI::addWindow(generalWindow);
 
 	GUI::Window levelWindow("Level", [] {
 		GUI::checkbox("Startpos Switcher", "level/startpos_switcher");
@@ -339,11 +339,11 @@ void initGUI()
 
 		JsonPatches::drawFromPatches(JsonPatches::level);
 	});
-	levelWindow.position = {550, 50};
-	levelWindow.size.y = 180;
+	levelWindow.position = {250, 12};
+	levelWindow.size = {220, 1000};
 	GUI::addWindow(levelWindow);
 
-	GUI::Window menuSettings("Menu Settings", [] {
+	GUI::Window menuSettings("Interface", [] {
         // Compact per-window layout editor. Coordinates and sizes are in screen pixels.
         static int selectedWindow = 0;
         if (GUI::shouldRender()) {
@@ -465,9 +465,9 @@ void initGUI()
 			ImGuiWindowFlags_AlwaysAutoResize);
 
 		float windowColor[3]{
-			Settings::get<float>("menu/window/color/r", 0.90f),
-			Settings::get<float>("menu/window/color/g", 0.18f),
-			Settings::get<float>("menu/window/color/b", 0.63f)
+			Settings::get<float>("menu/window/color/r", 0.62f),
+			Settings::get<float>("menu/window/color/g", 0.13f),
+			Settings::get<float>("menu/window/color/b", 0.68f)
 		};
 
 		if (GUI::colorEdit("Window Color", windowColor))
@@ -506,8 +506,8 @@ void initGUI()
 		if (GUI::button("Show Style Editor"))
 			GUI::windowReferences["Style Editor"]->enabled = true;
 	});
-	menuSettings.position = {1050, 250};
-	menuSettings.size.y = 300;
+	menuSettings.position = {1190, 430};
+	menuSettings.size = {220, 600};
 	GUI::addWindow(menuSettings);
 
 	GUI::Window playerWindow("Player", [] {
@@ -547,31 +547,31 @@ void initGUI()
 			},
 			ImGuiWindowFlags_AlwaysAutoResize);
 	});
-	playerWindow.position = {800, 50};
-	playerWindow.size.y = 180;
+	playerWindow.position = {730, 12};
+	playerWindow.size = {220, 900};
 	GUI::addWindow(playerWindow);
 
 	GUI::Window variablesWindow("Variables", [] { JsonPatches::drawFromPatches(JsonPatches::variables); });
 	// GUI::addWindow(variablesWindow);
 
-	GUI::Window macrobot("Macro Bot", Macrobot::drawWindow);
-	macrobot.position = {50, 350};
-	macrobot.size.y = 260;
+	GUI::Window macrobot("Bot", Macrobot::drawWindow);
+	macrobot.position = {970, 12};
+	macrobot.size = {220, 340};
 	GUI::addWindow(macrobot);
 
 	GUI::Window shortcuts("Shortcuts", GUI::Shortcut::drawWindow);
-	shortcuts.position = {1550, 50};
-	shortcuts.size.y = 400;
+	shortcuts.position = {1690, 12};
+	shortcuts.size = {220, 460};
 	GUI::addWindow(shortcuts);
 
 	GUI::Window labels("Labels", Labels::drawWindow);
-	labels.position = {1300, 300};
-	labels.size.y = 180;
+	labels.position = {1450, 12};
+	labels.size = {220, 960};
 	GUI::addWindow(labels);
 
-	GUI::Window recorder("Recorder", Record::drawWindow);
-	recorder.position = {800, 280};
-	recorder.size.y = 450;
+	GUI::Window recorder("Internal Recorder", Record::drawWindow);
+	recorder.position = {1690, 490};
+	recorder.size = {220, 490};
 	GUI::addWindow(recorder);
 
 	GUI::Window styleEditor("Style Editor", [] {

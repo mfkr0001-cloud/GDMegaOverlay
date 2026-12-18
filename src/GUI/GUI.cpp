@@ -608,11 +608,25 @@ void GUI::setFont(const std::filesystem::path& font)
 
 void GUI::setStyle()
 {
-    float r = Settings::get<float>("menu/window/color/r", 0.90f);
-    float g = Settings::get<float>("menu/window/color/g", 0.18f);
-    float b = Settings::get<float>("menu/window/color/b", 0.63f);
+    float r = Settings::get<float>("menu/window/color/r", 0.62f);
+    float g = Settings::get<float>("menu/window/color/g", 0.13f);
+    float b = Settings::get<float>("menu/window/color/b", 0.68f);
 
-    GUI::loadedStyle.Colors[ImGuiCol_WindowBg] = {0.075f, 0.035f, 0.080f, 1.0f};
+    GUI::loadedStyle.WindowTitleAlign = {0.5f, 0.5f};
+    GUI::loadedStyle.WindowMenuButtonPosition = ImGuiDir_Left;
+    GUI::loadedStyle.Colors[ImGuiCol_WindowBg] = {0.055f, 0.055f, 0.060f, 1.0f};
+    GUI::loadedStyle.Colors[ImGuiCol_Text] = {0.76f, 0.76f, 0.78f, 1.0f};
+    GUI::loadedStyle.Colors[ImGuiCol_TextDisabled] = {0.42f, 0.42f, 0.44f, 1.0f};
+    GUI::loadedStyle.Colors[ImGuiCol_Border] = {0.20f, 0.36f, 0.22f, 0.9f};
+    GUI::loadedStyle.Colors[ImGuiCol_FrameBg] = {0.10f, 0.10f, 0.11f, 1.0f};
+    GUI::loadedStyle.Colors[ImGuiCol_FrameBgHovered] = {0.18f, 0.13f, 0.19f, 1.0f};
+    GUI::loadedStyle.Colors[ImGuiCol_FrameBgActive] = {0.23f, 0.15f, 0.25f, 1.0f};
+    GUI::loadedStyle.Colors[ImGuiCol_Button] = {0.12f, 0.12f, 0.13f, 1.0f};
+    GUI::loadedStyle.Colors[ImGuiCol_ButtonHovered] = {0.27f, 0.12f, 0.29f, 1.0f};
+    GUI::loadedStyle.Colors[ImGuiCol_ButtonActive] = {0.34f, 0.15f, 0.37f, 1.0f};
+    GUI::loadedStyle.Colors[ImGuiCol_CheckMark] = {0.20f, 0.78f, 0.30f, 1.0f};
+    GUI::loadedStyle.Colors[ImGuiCol_SliderGrab] = {0.25f, 0.64f, 0.29f, 1.0f};
+    GUI::loadedStyle.Colors[ImGuiCol_SliderGrabActive] = {0.35f, 0.82f, 0.38f, 1.0f};
 
     if (Settings::get<bool>("menu/window/rainbow/enabled"))
     {
