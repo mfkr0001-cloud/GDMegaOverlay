@@ -548,7 +548,7 @@ void Recorder::stop()
 #endif
 }
 
-#if !defined(__ANDROID__)
+#if !defined(__ANDROID__) && !defined(GDMO_IOS)
 void MyRenderTexture::begin()
 {
     glGetIntegerv(GL_FRAMEBUFFER_BINDING_EXT, &m_old_fbo);
@@ -601,7 +601,7 @@ void MyRenderTexture::end()
 {
     m_texture->release();
 }
-#else
+#elif defined(__ANDROID__)
 void MyRenderTexture::begin()
 {
     GLint oldFbo = 0;
@@ -693,6 +693,10 @@ void MyRenderTexture::end()
         m_gl_stencil = 0;
     }
 }
+#else
+void MyRenderTexture::begin() {}
+void MyRenderTexture::capture(std::mutex&, std::vector<u8>&, volatile bool&) {}
+void MyRenderTexture::end() {}
 #endif
 
 void Recorder::capture_frame(int copies)

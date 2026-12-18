@@ -274,10 +274,10 @@ void ShowTrajectory::drawForPlayer(PlayerObject* player)
 
 void ShowTrajectory::resetCollisionLog(PlayerObject* self)
 {
-    MBO(cocos2d::CCArray*, self, 0x4e8)->removeAllObjects();
-    MBO(cocos2d::CCArray*, self, 0x4ec)->removeAllObjects();
-    MBO(cocos2d::CCArray*, self, 0x4f0)->removeAllObjects();
-    MBO(cocos2d::CCArray*, self, 0x4f4)->removeAllObjects();
+    (MBO(cocos2d::CCArray*, self, 0x4e8))->removeAllObjects();
+    (MBO(cocos2d::CCArray*, self, 0x4ec))->removeAllObjects();
+    (MBO(cocos2d::CCArray*, self, 0x4f0))->removeAllObjects();
+    (MBO(cocos2d::CCArray*, self, 0x4f4))->removeAllObjects();
 }
 
 void ShowTrajectory::iterateForPlayer(PlayerObject* player, bool pressing, bool isPlayer2)
