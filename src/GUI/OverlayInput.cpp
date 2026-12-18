@@ -142,6 +142,7 @@ namespace {
             if (!m_sprite)
                 return false;
 
+            m_scale = 93.6f / m_sprite->getContentSize().width;
             m_sprite->setScale(m_scale);
             addChild(m_sprite);
 
