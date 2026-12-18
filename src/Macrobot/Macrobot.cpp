@@ -238,9 +238,9 @@ class $modify(PlayLayer)
             if (playerMode == RECORDING)
             {
                 bool isDual = MBO(bool, this, 878);
-                Macrobot::recordAction(PlayerButton::Jump, this->m_gameState.m_unk1f8 + 1, false, true);
+                Macrobot::recordAction(PlayerButton::Jump, MBO(uint32_t, &this->m_gameState, 0x1f8) + 1, false, true);
                 if (isDual)
-                    Macrobot::recordAction(PlayerButton::Jump, this->m_gameState.m_unk1f8 + 1, false, false);
+                    Macrobot::recordAction(PlayerButton::Jump, MBO(uint32_t, &this->m_gameState, 0x1f8) + 1, false, false);
             }
         }
         else
@@ -364,11 +364,11 @@ class $modify(GJBaseGameLayer)
 		else
 			advanceHoldTime = 0.0f;
 
-		if (PlayLayer::get()->m_gameState.m_unk1f8 < targetSteps)
+		if (MBO(uint32_t, &PlayLayer::get()->m_gameState, 0x1f8) < targetSteps)
 			GJBaseGameLayer::update(dt);
 
 		if (advanceHoldTime > 0.5)
-			targetSteps = PlayLayer::get()->m_gameState.m_unk1f8 + 1;
+			targetSteps = MBO(uint32_t, &PlayLayer::get()->m_gameState, 0x1f8) + 1;
 #endif
 	}
 
@@ -405,10 +405,10 @@ class $modify(CheckpointObject)
 	{
 		bool res = CheckpointObject::init();
 
-		if (playerMode != DISABLED && PlayLayer::get() && PlayLayer::get()->m_gameState.m_unk1f8 > 0)
+		if (playerMode != DISABLED && PlayLayer::get() && MBO(uint32_t, &PlayLayer::get()->m_gameState, 0x1f8) > 0)
 		{
 			CheckpointData data;
-			data.frame = PlayLayer::get()->m_gameState.m_unk1f8;
+			data.frame = MBO(uint32_t, &PlayLayer::get()->m_gameState, 0x1f8);
 			data.randomSeed = *(int*)((char*)base::get() + 0x4F24A8);
 			data.p1.fromPlayer(PlayLayer::get()->m_player1, true);
 			data.p2.fromPlayer(PlayLayer::get()->m_player2, true);
@@ -495,7 +495,7 @@ void Macrobot::GJBaseGameLayerProcessCommands(GJBaseGameLayer* self)
 
 	if (playerMode == PLAYBACK && PlayLayer::get())
 	{
-		uint32_t gameFrame = self->m_gameState.m_unk1f8;
+		uint32_t gameFrame = MBO(uint32_t, &self->m_gameState, 0x1f8);
 
 		while (actionIndex < macro.inputs.size() && (gameFrame >= macro.inputs[actionIndex].frame))
 		{
@@ -553,7 +553,7 @@ void Macrobot::MPlayerCheckpoint::apply(PlayerObject* player, bool fullRestore)
 	(void)fullRestore;
 	return;
 #else
-	if (PlayLayer::get()->m_gameState.m_unk1f8 <= 0)
+	if (MBO(uint32_t, &PlayLayer::get()->m_gameState, 0x1f8) <= 0)
 		return;
 
 	if (fullRestore)

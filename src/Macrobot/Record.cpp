@@ -4,6 +4,7 @@
 #include "../Common.h"
 #include "../GUI/GUI.h"
 #include "../Settings.hpp"
+#include "../util.hpp"
 
 #include "AudioRecord.h"
 #include "Macrobot.h"
@@ -623,7 +624,7 @@ void Recorder::handle_recording(GJBaseGameLayer *play_layer, float dt)
             m_extra_t = time - frame_dt;
             m_last_frame_t = tfx;
 
-            float time = (static_cast<float>(play_layer->m_gameState.m_unk1f8) / Common::getTPS()) * 1000.f;
+            float time = (static_cast<float>(MBO(uint32_t, &play_layer->m_gameState, 0x1f8)) / Common::getTPS()) * 1000.f;
             time += PlayLayer::get()->m_levelSettings->m_songOffset * 1000.f;
 
             FMOD::Channel* audioChannel;

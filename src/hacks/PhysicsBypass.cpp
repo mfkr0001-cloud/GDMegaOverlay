@@ -40,7 +40,7 @@ void PhysicsBypass::calculateTickrate()
 		float timestampMultiplier = (tps / 240.f);
 		float stepsMultiplier = (timestamp * timestampMultiplier) / PlayLayer::get()->m_level->m_timestamp;
 		PlayLayer::get()->m_level->m_timestamp = timestamp * timestampMultiplier;
-		PlayLayer::get()->m_gameState.m_unk1f8 *= stepsMultiplier;
+		MBO(uint32_t, &PlayLayer::get()->m_gameState, 0x1f8) *= stepsMultiplier;
 	}
 #endif
 }

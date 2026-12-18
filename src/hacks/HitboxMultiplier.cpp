@@ -69,7 +69,10 @@ void HitboxMultiplier::scaleHazard(GameObject* hazard)
 
 class $modify(GameObject)
 {
-	cocos2d::CCRect m_objectRect;
+	struct Fields
+	{
+		cocos2d::CCRect m_objectRect;
+	};
 
 	CCRect const& getObjectRect()
 	{

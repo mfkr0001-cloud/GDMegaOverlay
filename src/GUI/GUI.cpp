@@ -281,7 +281,7 @@ void GUI::toggle()
     isVisible = true;
     toggled = !toggled;
 
-#if !defined(__ANDROID__)
+#if defined(_WIN32)
     cocos2d::CCEGLView::sharedOpenGLView()->showCursor(
         toggled ||
         !PlayLayer::get() ||

@@ -15,4 +15,5 @@ FetchContent_MakeAvailable(gdr)
 # keep the test out of the default build.
 if((ANDROID OR IOS OR CMAKE_SYSTEM_NAME STREQUAL "iOS") AND TARGET libGDR_test)
     set_property(TARGET libGDR_test PROPERTY EXCLUDE_FROM_ALL TRUE)
+    set_property(TARGET libGDR_test PROPERTY EXCLUDE_FROM_DEFAULT_BUILD TRUE)
 endif()
